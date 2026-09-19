@@ -13,7 +13,7 @@ input {
     }
 
     touchpad {
-        off
+        tap
     }
 
     mouse {
@@ -22,7 +22,7 @@ input {
     }
 
     trackpoint {
-         off
+        // off
     }
      focus-follows-mouse max-scroll-amount="0%"
 }
@@ -37,17 +37,20 @@ environment {
     WINELOADER "/home/ampilda/.local/bin/wineloader.sh"
 }
 
-output "DP-1" {
-    mode "1920x1080@165.003"
-    transform "normal"
+// output "DP-1" {
+//     mode "1920x1080@165.003"
+//     transform "normal"
+// }
+//
+// output "HDMI-A-1" {
+//     mode "1440x900@59.887"
+// }
+//
+output "eDP-1"{
+    mode "1920x1080@60.031"
 }
-
-output "HDMI-A-1" {
-    mode "1440x900@59.887"
-}
-
 layout {
-    gaps 5
+    gaps 0
     center-focused-column "on-overflow"
 
     preset-column-widths {
@@ -81,7 +84,7 @@ layout {
     }
 }
 
-spawn-sh-at-startup "wawa stretch ~/wallnewnew.png"
+spawn-sh-at-startup "wawa stretch ~/wall.jpg"
 spawn-at-startup "waybar"
 
 hotkey-overlay {
@@ -192,7 +195,7 @@ binds {
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+Return hotkey-overlay-title="Open a Terminal: foot" { spawn "foot"; }
-    Mod+D hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
+    Mod+D hotkey-overlay-title="Run an Application: fuzzel" { spawn-sh "~/.config/niri/wmenu-run.sh"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.

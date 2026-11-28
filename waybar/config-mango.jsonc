@@ -1,0 +1,97 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 25,
+    "spacing": 0,
+
+    "modules-left": [
+        "mango/workspaces",
+        "mango/layout"
+    ],
+    "modules-center": [],
+    "modules-right": [
+	"power-profiles-daemon",
+        "custom/sep",
+        "mango/language",
+        "custom/sep",
+        "battery",
+        "custom/sep",
+        "clock#date",
+        "custom/sep",
+        "clock#time",
+        "custom/sep",
+        "tray"
+    ],
+
+    "mango/workspaces": {
+	"on-click": "activate"
+    },
+
+    // Символ раскладки окон (заглушка, можно привязать к mmsg)
+    "mango/layout": {
+	"format-DW": "[]="
+    },
+
+    // Заголовок активного окна (в стиле dwm)
+    "wlr/taskbar": {
+        "format": "{title}",
+        "max-length": 40,
+        "on-click": "activate",
+        "on-click-middle": "close"
+    },
+
+    // Разделитель как на скриншоте
+    "custom/sep": {
+        "format": " ┃ ",
+        "tooltip": false
+    },
+        "power-profiles-daemon": {
+          "format": "{icon}",
+          "tooltip-format": "Power profile: {profile}nDriver: {driver}",
+          "tooltip": true,
+          "format-icons": {
+            "default": "",
+            "performance": "pfm",
+            "balanced": "bal",
+            "power-saver": "pws"
+          }
+        },
+    "tray": {
+        "icon-size": 15,
+        "spacing": 6
+    },
+
+    // Раскладка клавиатуры
+    "mango/language": {
+        "format": "{short}",
+        "format-en": "en",
+        "format-ru": "ru"
+    },
+
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "bat {capacity}%",
+        "format-charging": "bat+ {capacity}%",
+        "format-icons": ["", "", "", "", ""]
+    },
+
+    // Погода (через wttr.in)
+    "custom/weather": {
+        "exec": "curl -s 'https://wttr.in' | tr -d '+'",
+        "interval": 1800,
+        "format": "{}"
+    },
+
+    "clock#date": {
+        "format": "{:%d.%m.%y}",
+        "tooltip-format": "<tt>{calendar}</tt>"
+    },
+
+    "clock#time": {
+        "format": "{:%H:%M}"
+    }
+}
+

@@ -1,0 +1,90 @@
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "Iosevka Regular";
+    font-size: 14px;
+    font-weight: bold;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: #282828;
+    color: #ebdbb2;
+}
+
+#workspaces button {
+    padding: 0 10px;
+    background-color: #282828;
+    color: #ebdbb2;
+}
+
+/* Активный тег (оранжевый фон как в dwm) */
+#workspaces button.active {
+    background-color: #478061;
+    color: #fbf1c7;
+}
+
+#workspaces button:hover {
+    background-color: #3c3836;
+}
+
+/* Индикатор заполненного тега (верхний левый квадратик, как INDICATOR_TOP_LEFT_SQUARE) */
+#workspaces button:not(.empty) {
+    background-image: linear-gradient(to right, #fbf1c7 4px, transparent 4px);
+    background-size: 100% 4px;
+    background-repeat: no-repeat;
+    background-position: top left;
+}
+
+/* Символ тайлинга []= */
+#custom-layout {
+    background-color: #282828;
+    color: #ebdbb2;
+    padding: 0 6px;
+}
+
+/* Заголовок окна (оранжевая плашка слева) */
+#taskbar {
+    background-color: #282828;
+}
+
+#taskbar button {
+    padding: 0 10px;
+    color: #ebdbb2;
+    background-color: #282828;
+}
+
+#taskbar button.active {
+    background-color: #d65d0e;
+    color: #fbf1c7;
+}
+
+/* Правые модули */
+#tray,
+#language,
+#battery,
+#custom-weather,
+#clock.date,
+#clock.time {
+    padding: 0 2px;
+    color: #ebdbb2;
+    background-color: #282828;
+}
+
+#clock.time {
+    padding-right: 10px;
+}
+
+/* Разделители */
+#custom-sep {
+    color: #665c54;
+}
+
+#battery.warning {
+    color: #fabd2f;
+}
+
+#battery.critical {
+    color: #fb4934;
+}
+

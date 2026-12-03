@@ -23,16 +23,28 @@ zinit light-mode for \
 
 # History
 HISTFILE=~/.histfile
-HISTSIZE=1000
-SAVEHIST=1000
+HISTSIZE=5000
+SAVEHIST=5000
+setopt EXTENDED_HISTORY
+setopt HIST_EXPIRE_DUPS_FIRST
+setopt SHARE_HISTORY
 
 # Prompt
+export VIRTUAL_ENV_DISABLE_PROMPT=1
 autoload -U colors && colors
 unsetopt PROMPT_SP
 autoload -Uz compinit promptinit
-compinit
-
 zinit ice wait lucid
+autoload -Uz vcs_info
+precmd() { vcs_info }
+
+zstyle ':vcs_info:git:*' formats '%F{242}%b%f '
+setopt PROMPT_SUBST
+
+venv_info() {
+  [[ -n "$VIRTUAL_ENV" ]] && echo "%F{green}(${VIRTUAL_ENV:t})%f "
+}
+PROMPT='$(venv_info)%F{blue}%~%f ${vcs_info_msg_0_}%F{cyan}%m%f %(?.%F{white}.%F{red})%%%f '
 
 apply_hl_styles() {
 typeset -gA ZSH_HIGHLIGHT_STYLES
@@ -52,23 +64,26 @@ ZSH_HIGHLIGHT_STYLES[unknown-token]='fg=red'
 }
 
 # Zinit load
-zinit ice wait'0' lucid atinit"zpcompinit; zpcdreplay" atload"apply_hl_styles"
-zinit light zsh-users/zsh-syntax-highlighting
+zinit ice wait'0a' lucid blockf
+zinit light zsh-users/zsh-completions
 
-zinit ice wait'0' lucid atload"_zsh_autosuggest_start"
+zinit ice wait'0b' lucid nocd atload"_zsh_autosuggest_start"
 zinit light zsh-users/zsh-autosuggestions
 
-zinit light zsh-users/zsh-completions
+zinit ice wait'0c' lucid nocd atinit"zpcompinit; zpcdreplay" atload"apply_hl_styles"
+zinit light zsh-users/zsh-syntax-highlighting
 
 zinit light unixorn/fzf-zsh-plugin
 source <(fzf --zsh)
 
+zinit ice wait'1' lucid
 zinit for \
     cmake \
   @thewtex/tmux-mem-cpu-load
 
 zmodload zsh/complist
 zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 
 # Binds
 bindkey '^[[1;5D' backward-word
@@ -77,3 +92,6 @@ bindkey '^[[1;5C' forward-word
 # Aliases
 alias tldr="tldr --color off"
 alias vim="nvim"
+alias poweroff="doas /sbin/poweroff"
+alias reboot="doas /sbin/reboot"    # these 2 only for openrc
+alias cc="clang" # i use alpine yaknow
